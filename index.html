@@ -39,14 +39,55 @@
       </ul>
 
       <div class="nav-actions">
-        <div class="search-box header-search">
-          <i data-lucide="search" class="search-icon"></i>
-          <input type="text" id="headerSearchInput" placeholder="Search movies, shows...">
-        </div>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-          <i data-lucide="menu"></i>
-        </button>
+  <div class="search-box header-search">
+    <i data-lucide="search" class="search-icon"></i>
+    <input type="text" id="headerSearchInput" placeholder="Search movies, shows...">
+  </div>
+
+  <!-- Authentication Triggers -->
+  <button class="btn btn-secondary nav-auth-btn" id="openAuthBtn">Log In</button>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+    <i data-lucide="menu"></i>
+  </button>
       </div>
+      <!-- Authentication Modal -->
+<div class="modal" id="authModal">
+  <div class="modal-backdrop" id="authModalBackdrop"></div>
+  <div class="modal-content auth-modal-content">
+    <button class="modal-close" id="authCloseBtn" aria-label="Close modal">&times;</button>
+    
+    <div class="auth-form-container">
+      <h2 id="authModalTitle">Welcome Back</h2>
+      <p id="authModalSubtitle">Sign in to your Streamora account</p>
+
+      <form id="authForm">
+        <!-- Hidden by default for Login, visible for Sign Up -->
+        <div class="form-group" id="nameGroup" style="display: none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="John Doe">
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Log In</button>
+      </form>
+
+      <p class="auth-toggle-text">
+        <span id="authToggleQuestion">Don't have an account?</span>
+        <a href="#" id="authToggleLink">Sign Up</a>
+      </p>
+    </div>
+  </div>
+</div>
     </nav>
   </header>
 
@@ -205,7 +246,7 @@
         <div class="content-card" data-category="movies action drama" data-title="The Woman King">
           <div class="card-poster">
             <img src="images/the-woman- king.jpg" alt="The Woman King Poster">
-            <div class="card-overlay"></div> <button class="play-btn" data-video="https://youtu.be//3RDaPV_rJ1Y?si=WZHUcW95eRU4smyl"><i data-lucide="play"></i></button>
+            <div class="card-overlay"></div> <button class="play-btn" data-video="https://youtube.com/embed//3RDaPV_rJ1Y?si=WZHUcW95eRU4smyl"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Action</span>
           </div>
@@ -219,7 +260,7 @@
           <div class="card-poster">
             <img src="images/jumanji.jpg" alt="Jumanji Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be//Qpy6gAS-dcU?si=N_ovV7gds15qw9CR"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed//Qpy6gAS-dcU?si=N_ovV7gds15qw9CR"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Adventure</span>
           </div>
@@ -233,7 +274,7 @@
           <div class="card-poster">
             <img src="images/the-incredibles.jpg" alt="The Incredibles Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/JxQGf3yg3mE?si=3X-RTPRm2SiNz4TE"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/JxQGf3yg3mE?si=3X-RTPRm2SiNz4TE"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Animation</span>
           </div>
@@ -245,9 +286,9 @@
 
         <div class="content-card" data-category="movies action sci-fi" data-title="Spider-Man">
           <div class="card-poster">
-            <img src="images/ spider-man.jpg" alt="Spider-Man Poster">
+            <img src="images/spider-man.jpg" alt="Spider-Man Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/1s9Yln0YwCw?si=DZ5X9NjCMd78n1in"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/1s9Yln0YwCw?si=DZ5X9NjCMd78n1in"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Action</span>
           </div>
@@ -261,7 +302,7 @@
           <div class="card-poster">
             <img src="images/all-the-queens-men.jpg" alt="All The Queen's Men Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/AL0yPkChtlk?si=-cox2m1Fa66znYnE"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube/embed/AL0yPkChtlk?si=-cox2m1Fa66znYnE"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">TV Show</span>
           </div>
@@ -275,7 +316,7 @@
           <div class="card-poster">
             <img src="images/the-addams-family.jpg" alt="The Addams Family Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/DsaXkAwME_w?si=hS1ioVRXBSxr5YJZ"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/DsaXkAwME_w?si=hS1ioVRXBSxr5YJZ"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Animation</span>
           </div>
@@ -289,7 +330,7 @@
           <div class="card-poster">
             <img src="images/unforgiveable.jpg" alt="Unforgivable Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/VeAMUuUtRIA?si=-9EAeLNY29sAcLQO"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/VeAMUuUtRIA?si=-9EAeLNY29sAcLQO"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Drama</span>
           </div>
@@ -303,7 +344,7 @@
           <div class="card-poster">
             <img src="images/past-lives.jpg" alt="Past Lives Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/kA244xewjcI?si=ibht5IduoJZAYzbp"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/kA244xewjcI?si=ibht5IduoJZAYzbp"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Romance</span>
           </div>
@@ -317,7 +358,7 @@
           <div class="card-poster">
             <img src="images/beauty-and-the-beast.jpg" alt="Beauty and the Beast Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/pnkgw6pAKkM"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/pnkgw6pAKkM"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Fantasy</span>
           </div>
@@ -331,7 +372,7 @@
           <div class="card-poster">
             <img src="images/the-walking-dead-universe.jpg" alt="The Walking Dead Universe Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/cctvSNDaaYs?si=4sqFDPmDNjmovmE1"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube/embed/cctvSNDaaYs?si=4sqFDPmDNjmovmE1"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">TV Series</span>
           </div>
@@ -345,7 +386,7 @@
           <div class="card-poster">
             <img src="images/shrek-2.jpg" alt="Shrek 2 Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/8_C-sHMDv3A"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/8_C-sHMDv3A"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Animation</span>
           </div>
@@ -359,7 +400,7 @@
           <div class="card-poster">
             <img src="images/venom-let-there-be-carnage.jpg" alt="Venom Let There Be Carnage Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/rrwBnlYOp4g?si=YFLM6DN4S01zqTs6"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube/embed/rrwBnlYOp4g?si=YFLM6DN4S01zqTs6"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Action</span>
           </div>
@@ -373,7 +414,7 @@
           <div class="card-poster">
             <img src="images/kung-fu-panda.jpg" alt="Kung Fu Panda Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/OdVo50xsKtA?si=aozRMkCpCpbPIYwN"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/OdVo50xsKtA?si=aozRMkCpCpbPIYwN"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Animation</span>
           </div>
@@ -387,7 +428,7 @@
           <div class="card-poster">
             <img src="images/nobodys-fool.jpg" alt="Nobody's Fool Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/MsFbMw9LO5M?si=lI-ymt4ldOpu827n"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/MsFbMw9LO5M?si=lI-ymt4ldOpu827n"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Comedy</span>
           </div>
@@ -401,7 +442,7 @@
           <div class="card-poster">
             <img src="images/acrimony.jpg" alt="Acrimony Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/wlpunOUxYSo"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/wlpunOUxYSo"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Thriller</span>
           </div>
@@ -415,7 +456,7 @@
           <div class="card-poster">
             <img src="images/the-herd.jpg" alt="The Herd Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/hsw09H7AcSA?si=44GfAVNWB9tSU6eg"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/hsw09H7AcSA?si=44GfAVNWB9tSU6eg"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Drama</span>
           </div>
@@ -429,7 +470,7 @@
           <div class="card-poster">
             <img src="images/the-first-omen.jpg" alt="The First Omen Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/z3a1HB745xo?si=YVTF9NtI5318FMQH"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/z3a1HB745xo?si=YVTF9NtI5318FMQH"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Horror</span>
           </div>
@@ -443,7 +484,7 @@
           <div class="card-poster">
             <img src="images/the-map-that-leads-to-you.jpg" alt="The Map That Leads To You Poster">
             <div class="card-overlay">
-              <button class="play-btn" data-video="https://youtu.be/py5xqRISCMA?si=9G8guOlu3SkTM9Ps"><i data-lucide="play"></i></button>
+              <button class="play-btn" data-video="https://youtube.com/embed/py5xqRISCMA?si=9G8guOlu3SkTM9Ps"><i data-lucide="play"></i></button>
             </div>
             <span class="badge-tag">Romance</span>
           </div>
@@ -539,43 +580,10 @@
             <p>Earn Streamora XP points while watching and unlock exclusive creator badges.</p>
           </div>
         </div>
-      </div>
+      </div>l
     </section>
   </main>
 
-  
-  <!-- Authentication Modal (Login / Sign Up) -->
-  <div class="modal" id="authModal">
-    <div class="modal-backdrop" id="authModalBackdrop"></div>
-    <div class="modal-content auth-modal-content">
-      <button class="modal-close" id="authCloseBtn" aria-label="Close modal">&times;</button>
-      <div class="auth-form-container">
-        <h2 id="authModalTitle">Welcome Back</h2>
-        <p id="authModalSubtitle">Sign in to your Streamora account</p>
-
-        <form id="authForm" onsubmit="event.preventDefault();">
-          <div class="form-group" id="nameGroup" style="display: none;">
-            <label for="authName">Full Name</label>
-            <input type="text" id="authName" placeholder="John Doe">
-          </div>
-          <div class="form-group">
-            <label for="authEmail">Email Address</label>
-            <input type="email" id="authEmail" placeholder="you@example.com" required>
-          </div>
-          <div class="form-group">
-            <label for="authPassword">Password</label>
-            <input type="password" id="authPassword" placeholder="••••••••" required>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Log In</button>
-        </form>
-
-        <p class="auth-toggle-text">
-          <span id="authToggleQuestion">Don't have an account?</span>
-          <a href="#" id="authToggleLink">Sign Up</a>
-        </p>
-      </div>
-    </div>
-  </div>
 
   <!-- Subscription Payment Modal -->
   <div class="modal" id="paymentModal">
